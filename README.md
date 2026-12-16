@@ -5,6 +5,11 @@ Satu perintah menjalankan perbandingan Greedy dan Dynamic Programming (DP) pada 
 (Tech-Gadget Retailer Weekly Sales) dan mencetak laporan yang mengikuti alur makalah.
 Satuan harga **SPD** adalah satuan harga dataset (bukan rupiah). Biaya pengadaan adalah skenario simulasi; hasil bukan laba aktual.
 
+## Anggota Kelompok (Kelompok 4 — UNS)
+- Muhammad Rizky Damar Eka Putra
+- Rafi Alfarisy Nagisa Putra
+- Farrel Naufal Maghribi
+
 ## Data
 Dataset tidak disertakan di repositori ini. Unduh dataset dari https://demandprediction.github.io/dataset.html lalu letakkan sebagai `data/data_processed.csv` sebelum menjalankan program.
 
