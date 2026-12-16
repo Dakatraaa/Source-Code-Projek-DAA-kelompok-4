@@ -1,0 +1,181 @@
+{
+  "data": {
+    "processed_path": "data/data_processed.csv",
+    "source_url": "https://demandprediction.github.io/dataset.html",
+    "expected_processed_shape": [
+      4312,
+      48
+    ],
+    "sha256": {
+      "processed": "8ec955b4e0bba6d25a5f40dc662ff9881eebe6e3ca96406cd6383ee8b0e69a6b"
+    }
+  },
+  "temporal_split": {
+    "week_index_base": 1,
+    "development": {
+      "first_week": 1,
+      "last_week": 78,
+      "start": "2016-11-14",
+      "end": "2018-05-07"
+    },
+    "validation": {
+      "first_week": 9,
+      "last_week": 78,
+      "start": "2017-01-09",
+      "end": "2018-05-07"
+    },
+    "testing": {
+      "first_week": 79,
+      "last_week": 98,
+      "start": "2018-05-14",
+      "end": "2018-09-24"
+    },
+    "warmup_weeks": 8,
+    "horizon_weeks": 1,
+    "walk_forward": true,
+    "target_week_inputs_allowed": false,
+    "carryover_inventory": false
+  },
+  "demand": {
+    "methods": [
+      "historical_mean",
+      "ma4",
+      "ma8"
+    ],
+    "selection_metric": "MAE_integer_forecast_global",
+    "secondary_metrics": [
+      "WAPE_global",
+      "MAE_per_SKU"
+    ],
+    "tie_preference": [
+      "ma4",
+      "ma8",
+      "historical_mean"
+    ],
+    "rounding": "ROUND_HALF_UP",
+    "selected_method": "ma4",
+    "select_on_development_only": true
+  },
+  "cost": {
+    "assumed_not_actual_supplier_data": true,
+    "rng": "numpy.random.Generator(PCG64(seed))",
+    "uniform_integer_bounds_inclusive": true,
+    "mapping_fixed_across_weeks": true,
+    "scenarios": [
+      {
+        "id": "S1",
+        "kind": "uniform",
+        "percent": 50,
+        "seeds": [
+          null
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "uniform",
+        "percent": 60,
+        "seeds": [
+          null
+        ]
+      },
+      {
+        "id": "S3",
+        "kind": "uniform",
+        "percent": 70,
+        "seeds": [
+          null
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "heterogeneous",
+        "min_percent": 50,
+        "max_percent": 70,
+        "seeds": [
+          42,
+          123,
+          2026
+        ]
+      },
+      {
+        "id": "S5",
+        "kind": "heterogeneous",
+        "min_percent": 40,
+        "max_percent": 80,
+        "seeds": [
+          42,
+          123,
+          2026
+        ]
+      }
+    ],
+    "realization_count": 9,
+    "mapping_output": "data/derived/cost_scenarios.csv"
+  },
+  "budgets": {
+    "relative_percent_full": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "absolute_reference": {
+      "scenario": "S2",
+      "week_indices": [
+        9,
+        78
+      ],
+      "aggregation": "median_total_cost_integer_over_inclusive_week_range",
+      "percentages": [
+        25,
+        50,
+        75
+      ],
+      "median_total_cost_integer_exact": "9515881/2"
+    },
+    "absolute_values_integer": {
+      "25": 1189485,
+      "50": 2378970,
+      "75": 3568455
+    }
+  },
+  "resource_policy": {
+    "provisional": false,
+    "incremental_rss_target_bytes": 268435456,
+    "peak_rss_limit_bytes": 536870912,
+    "timeout_seconds_per_solve": 60,
+    "quality_walltime_target_seconds": 7200,
+    "benchmark_walltime_target_seconds": 3600,
+    "use_isolated_worker": true,
+    "preflight_memory_required": true,
+    "sample_rss_interval_ms": 5,
+    "limit_enforcement": "parent_monitor_plus_OS_limits_if_available",
+    "checkpoint_each_instance": true,
+    "final_limits": {
+      "incremental_rss_target_bytes": 268435456,
+      "peak_rss_limit_bytes": 536870912,
+      "timeout_seconds_per_solve": 60,
+      "sample_rss_interval_ms": 5,
+      "os_hard_rss_cap": false
+    },
+    "failure_statuses": [
+      "TIMEOUT",
+      "MEMORY_LIMIT",
+      "ERROR",
+      "NOT_RUN"
+    ],
+    "failed_objective_and_gap": null,
+    "auto_reduce_precision": false
+  },
+  "input_sha256": {
+    "data/derived/optimization_dataset.csv": "dda488d059f0bb56e0c01129e5a6c275b0349ca37a8c6f60392a5243ed57d767",
+    "data/derived/cost_scenarios.csv": "8ed9582bf53bfec9125b79ed8f92880b34870cbacf9e1b72cb8cb452c348a7b4",
+    "results/parameters/instance_capacity_memory.csv": "2f76564b25cc8ba560bde3d0296e86c04c348f212e49dd44e2194e9ff1548061"
+  }
+}

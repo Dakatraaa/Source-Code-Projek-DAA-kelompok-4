@@ -1,0 +1,15 @@
+# Dataset dan turunannya dikecualikan karena izin redistribusi dataset belum dikonfirmasi
+data/data_processed.csv
+data/derived/
+
+# Output hasil eksperimen
+results/
+hasil/
+
+# Cache dan environment Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment variables / secrets
+.env
